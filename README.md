@@ -1,7 +1,7 @@
 # keepup
 
 keepup finds the messages and email you haven't answered, across iMessage, WhatsApp, Signal, Messenger, X,
-Telegram and Gmail, and tells you once or twice a day who's waiting on you. It runs on your Mac; nothing you
+Telegram and Gmail, and keeps one list of who's waiting on you. It runs on your Mac; nothing you
 read or write in it goes to its makers.
 
 **This is an early beta.** Downloads and updates live here; keepup's source code isn't public. Homepage:
@@ -20,16 +20,15 @@ read or write in it goes to its makers.
 1. Download `keepup-<version>.dmg` from the [latest release](../../releases/latest).
 2. Open it and drag keepup into Applications. Open it from there.
 3. keepup's Setup window walks you through the rest (a few minutes): about you, the AI, your email accounts,
-   the Mac permission it needs to read Messages and Contacts, which chat networks you use, and when your briefs
-   come.
+   the Mac permission it needs to read Messages and Contacts, and which chat networks you use.
 
-keepup lives in the menu bar and opens when you log in; leave it running in the background. It updates itself
-(keepup → Check for Updates…).
+keepup lives in the menu bar and opens when you log in; leave it running there. It sends no notifications unless
+you turn them on in Settings, and it updates itself (Check for Updates… in its menu).
 
 ## On your iPhone
 
-keepup for iPhone is in beta on [TestFlight](https://testflight.apple.com/join/7d3kTfmV). It shows your list, sends your brief and reminders,
-and has a widget, with nothing to pair: it reads your list from your own iCloud, where the Mac app puts it, as
+keepup for iPhone is in beta on [TestFlight](https://testflight.apple.com/join/7d3kTfmV). It shows your list and has a widget (and gets
+your brief and reminders, if you turn them on), with nothing to pair: it reads your list from your own iCloud, where the Mac app puts it, as
 long as both use the same iCloud account.
 
 ## Before you connect chat networks

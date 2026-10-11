@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in keepup</title><link rel="icon" type="image/png" href="icon-64.png"><link rel="apple-touch-icon" href="icon-180.png"><style>
+:root { --bg: #faf8f5; --ink: #1f1b16; --muted: #6b635a; --line: #e6e0d8; --accent: #c2603a; --card: #ffffff;
+        --on-accent: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1c1a18; --ink: #f1ece6; --muted: #a79e94; --line: #34302b; --accent: #e08a62; --card: #24211e;
+          --on-accent: #1c1a18; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont,
+       "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; }
+h1, h2 { font-family: "New York", "Iowan Old Style", Georgia, serif; font-weight: 600; line-height: 1.2; }
+h1 { font-size: 44px; margin: 0 0 8px; letter-spacing: -0.5px; }
+h2 { font-size: 24px; margin: 40px 0 8px; }
+p, li { color: var(--ink); }
+.lede { font-size: 21px; color: var(--muted); margin: 0 0 28px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 24px 0; }
+a { color: var(--accent); }
+small, .muted { color: var(--muted); }
+ul, ol { padding-left: 22px; }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+nav { font-size: 15px; margin-bottom: 36px; }
+nav a { text-decoration: none; margin-right: 18px; white-space: nowrap; display: inline-block; }
+.mark { width: 72px; height: 72px; border-radius: 16px; display: block; margin: 0 0 20px;
+        box-shadow: 0 6px 18px rgba(122, 47, 22, 0.25); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 10px; }
+.button { display: inline-block; padding: 12px 20px; border-radius: 11px; font-weight: 600; text-decoration: none;
+          background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
+.button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+.fine { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
+.steps { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.steps strong { display: block; margin-bottom: 2px; }
+code { font-size: 15px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; }
+</style></head><body><main>
+<nav><a href="./">keepup</a><a href="guide.html">Getting started</a><a href="changelog.html">What's new</a><a href="privacy.html">Privacy</a><a href="https://github.com/MarkEstefanos/keepup-releases/releases">Releases</a></nav>
+<h1 id="what-s-new-in-keepup">What's new in keepup</h1>
+<h2 id="0-1-2-october-11-2026">0.1.2 · October 11, 2026</h2>
+<ul><li>keepup lives in the menu bar, with its own mark. Click the mark for a short menu; double-click it, or choose Open keepup, for your list.</li><li>keepup is in the Dock only while one of its windows is open. Closing the window or pressing ⌘Q leaves it running in the menu bar. Quit keepup, in the menu, is what ends it.</li><li>The number of people waiting no longer shows beside the mark. Settings → General brings it back.</li><li>keepup sends no notifications unless you turn them on: Settings → Daily brief, or Nudges. If you had left those settings as they came, the brief and nudges are now off; settings you changed yourself are kept.</li><li>Settings → Email sweep shows what the sweep would mark read right now, before you switch it on.</li><li>Updates install by themselves while keepup sits in the menu bar, unless you chose to be asked first (Settings → General → Install them without asking). If you're asked, the update waits in keepup's menu.</li><li>This page.</li></ul>
+<h2 id="0-1-1-october-2-2026">0.1.1 · October 2, 2026</h2>
+<ul><li>The email sweep no longer depends on the daily brief. In 0.1, switching the brief off also stopped the sweep, so nothing was marked read.</li><li>The sweep runs as mail arrives. You can choose every hour or twice a day instead: Settings → Email sweep → When.</li><li>A sweep that was missed, because the Mac was off or asleep, is caught up when keepup next runs.</li><li>Settings names the senders of swept mail by their names.</li></ul>
+<h2 id="0-1-september-29-2026">0.1 · September 29, 2026</h2>
+<p>The first public beta: keepup for Mac, and the iPhone app on TestFlight.</p>
+<footer>keepup · published by Mark Estefanos · <a href="mailto:heykeepupapp@gmail.com">heykeepupapp@gmail.com</a></footer>
+</main></body></html>
