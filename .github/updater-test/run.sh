@@ -5,7 +5,8 @@
 # the first three cases check that an update still gets through, and that keepup comes back afterwards; the fourth,
 # that the move to Applications at first launch (which must end the copy on the disk image) still works; the last
 # three click through Sparkle's own windows when asked first, from build A, from the published 0.1.1, and from
-# keepup's menu, where an update found while keepup sits in the menu bar waits.
+# keepup's menu, where an update found while keepup sits in the menu bar waits; and the published 0.1.2, which
+# installs without asking, updates itself in the menu bar (6b).
 # It deletes /Applications/keepup.app and keepup's preferences: it refuses to run anywhere but on a runner.
 set -uo pipefail
 
@@ -328,6 +329,26 @@ if curl -fsSL --retry 5 --retry-all-errors -o "$WORK/keepup-0.1.1.zip" "https://
     fi
 else
     fail "couldn't download keepup 0.1.1"
+fi
+
+say "6b. What most testers have: the published keepup 0.1.2, left in the menu bar, updates itself to this build"
+# 0.1.2 installs updates without asking (its default), so this is the path its testers take to the next release
+if curl -fsSL --retry 5 --retry-all-errors -o "$WORK/keepup-0.1.2.zip" "https://github.com/$GITHUB_REPOSITORY/releases/download/v0.1.2/keepup-0.1.2.zip"; then
+    fresh 50 "" "$WORK/keepup-0.1.2.zip"
+    check "0.1.2 is installed" [ "$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")" = 0.1.2 ]
+    if wait_for 60 "keepup 0.1.2 opens with a window, in the Dock" in_dock; then
+        first="$(field pid)"
+        "$WORK/probe" quit
+        wait_for 20 "a quit leaves 0.1.2 in the menu bar" same_in_menu_bar "$first"
+        if wait_for 300 "build $NEW installed itself over 0.1.2 and keepup is running again" updated_from "$first"; then
+            sleep 20  # Setup, when it opens itself, comes a few seconds after launch
+            check "it came back in the menu bar only, with no window" menu_bar_only
+            check "0.1.2's log says it installed from the menu bar" logged "installing from the menu bar"
+        fi
+    fi
+    shot 6b-updated
+else
+    fail "couldn't download keepup 0.1.2"
 fi
 
 say "7. Asked first, with keepup in the menu bar: the update waits in keepup's menu, not in a window behind other apps"
