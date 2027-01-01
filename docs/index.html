@@ -1,92 +1,212 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>keepup</title><meta name="description" content="keepup finds the messages and email you haven't answered.">
-<link rel="icon" type="image/png" href="icon-64.png"><link rel="apple-touch-icon" href="icon-180.png"><style>
-:root { --bg: #faf8f5; --ink: #1f1b16; --muted: #6b635a; --line: #e6e0d8; --accent: #c2603a; --card: #ffffff;
-        --on-accent: #ffffff; }
+<title>keepup: who's still waiting on you</title>
+<meta name="description" content="keepup reads your messages and email on your Mac and keeps one list: who's waiting on you, and what they asked.">
+<meta property="og:title" content="Someone is still waiting to hear from you.">
+<meta property="og:description" content="keepup reads your messages and email on your Mac and keeps one list: who's waiting on you, and what they asked.">
+<meta property="og:image" content="https://markestefanos.github.io/keepup-releases/share.png">
+<meta property="og:url" content="https://markestefanos.github.io/keepup-releases/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-64.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root { --paper: #f2f0ea; --card: #fffefa; --ink: #1f1b16; --muted: #655d54; --line: #dfd9cf; --clay: #b86542;
+        --hero: #b55f3c; --hero-ink: #fff9f3; --button: #fff9f3; --button-ink: #7c3718; --shade: rgba(60, 25, 10, .38); }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #1c1a18; --ink: #f1ece6; --muted: #a79e94; --line: #34302b; --accent: #e08a62; --card: #24211e;
-          --on-accent: #1c1a18; }
+  :root { --paper: #1b1a17; --card: #24231f; --ink: #f1ece4; --muted: #aba398; --line: #393631; --clay: #e08c66;
+          --hero: #7d3b20; --button-ink: #6a2e13; --shade: rgba(0, 0, 0, .5); }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont,
-       "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; }
-h1, h2 { font-family: "New York", "Iowan Old Style", Georgia, serif; font-weight: 600; line-height: 1.2; }
-h1 { font-size: 44px; margin: 0 0 8px; letter-spacing: -0.5px; }
-h2 { font-size: 24px; margin: 40px 0 8px; }
-p, li { color: var(--ink); }
-.lede { font-size: 21px; color: var(--muted); margin: 0 0 28px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin: 24px 0; }
-a { color: var(--accent); }
-small, .muted { color: var(--muted); }
-ul, ol { padding-left: 22px; }
-footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-nav { font-size: 15px; margin-bottom: 36px; }
-nav a { text-decoration: none; margin-right: 18px; white-space: nowrap; display: inline-block; }
-.mark { width: 72px; height: 72px; border-radius: 16px; display: block; margin: 0 0 20px;
-        box-shadow: 0 6px 18px rgba(122, 47, 22, 0.25); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 10px; }
-.button { display: inline-block; padding: 12px 20px; border-radius: 11px; font-weight: 600; text-decoration: none;
-          background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
-.button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-.fine { font-size: 15px; color: var(--muted); margin: 0 0 8px; }
-.steps { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
-.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
-.steps strong { display: block; margin-bottom: 2px; }
-code { font-size: 15px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; }
-</style></head><body><main>
-<nav><a href="./">keepup</a><a href="guide.html">Getting started</a><a href="changelog.html">What's new</a><a href="privacy.html">Privacy</a><a href="https://github.com/MarkEstefanos/keepup-releases/releases">Releases</a></nav>
-<img class="mark" src="icon-144.png" alt="">
-<h1>keepup</h1>
-<p class="lede">The messages and email you haven't answered, in one list.</p>
-<p>keepup is a Mac app, with a companion iPhone app, that reads your iMessage, WhatsApp, Signal, Messenger, X,
-Telegram and Gmail and keeps one list of who's waiting on you and what they need. It marks the machine mail
-you'd never read (receipts, alerts, newsletters) as read, so your inbox holds what matters. It never sends,
-deletes or answers anything: you reply in your own words, in your own apps.</p>
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); overflow-x: clip;
+       font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif; font-weight: 600; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(29px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -.4px; }
+h3 { font-size: 23px; line-height: 1.25; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--clay); text-underline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+
+.hero { background: var(--hero); color: var(--hero-ink); overflow: hidden; }
+nav { display: flex; align-items: center; gap: 8px 26px; flex-wrap: wrap; padding: 22px 0; font-size: 16px; }
+nav a { color: inherit; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+nav .name { display: flex; align-items: center; gap: 11px; margin-right: auto; font: 600 22px ui-serif, "New York", Georgia, serif; }
+nav .name img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .28); }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 56px; align-items: start; }
+.say { padding: 64px 0 72px; }
+h1 { font-size: clamp(40px, 5.2vw, 62px); line-height: 1.04; letter-spacing: -1.2px; }
+.say .lede { font-size: 21px; line-height: 1.45; margin: 24px 0 32px; max-width: 30em; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-block; padding: 14px 22px; border-radius: 13px; font-weight: 600; text-decoration: none;
+          background: var(--button); color: var(--button-ink); border: 1.5px solid var(--button); }
+.button.quiet { background: transparent; color: var(--hero-ink); border-color: rgba(255, 249, 243, .6); }
+.button:hover { filter: brightness(.96); }
+.fine { font-size: 15px; margin-top: 18px; max-width: 34em; }
+.fine a { color: inherit; }
+.stage { position: relative; height: 640px; margin-top: 20px; }
+.stage .mac { position: absolute; left: 0; top: 0; width: 500px; max-width: none; filter: drop-shadow(0 22px 34px var(--shade)); }
+
+section { padding: 92px 0; }
+section + section { border-top: 1px solid var(--line); }
+.intro { max-width: 40em; }
+.intro p { margin-top: 16px; color: var(--muted); font-size: 19px; }
+
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; margin-top: 44px; align-items: start; }
+.side > .which { font-weight: 600; margin-bottom: 14px; }
+.inbox { list-style: none; margin: 0; padding: 0; border-radius: 18px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.inbox li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 11px 20px; border-top: 1px solid var(--line); font-size: 15.5px; }
+.inbox li:first-child { border-top: 0; }
+.inbox b { font-weight: 600; }
+.inbox span { color: var(--muted); grid-column: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inbox time { color: var(--muted); grid-column: 2; grid-row: 1; }
+.inbox .more { display: block; color: var(--muted); text-align: center; padding: 9px; background: var(--paper); }
+.inbox .lost { box-shadow: inset 4px 0 var(--clay); }
+.shot { border-radius: 22px; }
+.note { color: var(--muted); margin-top: 16px; font-size: 16px; }
+
+.rows { display: grid; gap: 84px; }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.row p { margin-top: 12px; color: var(--muted); }
+.phones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+.phone { width: 300px; margin: 0 auto; border-radius: 52px; padding: 9px; background: #191715; box-shadow: 0 24px 44px var(--shade), inset 0 0 0 1.5px #4a443d; }
+.phone img { border-radius: 43px; }
+
+.voice { background: var(--hero); color: var(--hero-ink); text-align: center; border: 0; }
+.voice p { max-width: 35em; margin: 18px auto 0; font-size: 19px; }
+
+.path { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.path p { color: var(--muted); margin-top: 8px; }
+.path li { border-top: 3px solid var(--clay); padding-top: 18px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+.two ul { padding-left: 20px; margin: 18px 0 0; }
+.two li { margin-bottom: 9px; }
+.two p { margin-top: 16px; }
+.small { font-size: 16px; }
+.small h2 { font-size: 24px; }
+.small p { color: var(--muted); }
+.last { text-align: center; }
+.last .actions { justify-content: center; margin-top: 28px; }
+.last .button { background: var(--clay); border-color: var(--clay); color: #fffaf5; }
+.last .button.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+@media (prefers-color-scheme: dark) { .last .button:not(.quiet) { color: #1f130c; } }
+.last .fine { margin: 20px auto 0; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 26px 0 44px; font-size: 15px; color: var(--muted); }
+@media (max-width: 940px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .say { padding: 36px 0 30px; }
+  .stage { height: 460px; }
+  .stage .mac { width: min(500px, calc(100vw - 48px)); }
+  .sides, .row, .phones, .two, .path { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .rows { gap: 60px; }
+  section { padding: 64px 0; }
+}
+@media (max-width: 560px) {
+  nav { gap: 8px 18px; font-size: 15px; } nav .name { width: 100%; }
+  .say .lede { font-size: 19px; }
+  .actions .button { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style></head><body>
+
+<header class="hero"><div class="wrap">
+<nav><a class="name" href="./"><img src="icon-144.png" alt="">keepup</a>
+<a href="guide.html">Getting started</a><a href="changelog.html">What's new</a><a href="privacy.html">Privacy</a></nav>
+<div class="top">
+<div class="say">
+<h1>Someone is still waiting to hear from you.</h1>
+<p class="lede">keepup reads your messages and email on your Mac and keeps one list: who's waiting on you, and what they asked.</p>
 <div class="actions"><a class="button" href="https://github.com/MarkEstefanos/keepup-releases/releases/latest/download/keepup.dmg">Download for Mac</a>
-<a class="button secondary" href="https://testflight.apple.com/join/7d3kTfmV">iPhone app on TestFlight</a></div>
-<p class="fine">Free public beta, version 0.1.2 · macOS 15 or later on Apple silicon ·
-<a href="guide.html">Getting started</a></p>
-<div class="card"><strong>An early beta.</strong> Expect rough edges, and please tell us about them: keepup →
-Settings → General → Send feedback, or <a href="mailto:heykeepupapp@gmail.com">heykeepupapp@gmail.com</a>. Google hasn't reviewed keepup yet,
-so its Gmail sign-in shows an "unverified app" warning; <a href="guide.html#signing-in-to-gmail">the guide</a>
-explains it.</div>
-<h2>How it works</h2>
-<ol class="steps">
-<li><strong>It reads, on your Mac</strong>Your messages and email, from the apps and accounts you choose. Nothing is
-copied to a server of ours: there isn't one.</li>
-<li><strong>Claude sorts them</strong>Claude Code, signed in with your own account, judges who's waiting on you and
-what's noise. It gets the messages to sort and nothing else.</li>
-<li><strong>You see one list</strong>In the menu bar on your Mac and on your iPhone: who's waiting, what they
-need, and the machine mail it marked read, with <em>Not noise</em> for anything it got wrong. It stays quiet
-unless you ask for a daily brief or reminders.</li>
+<a class="button quiet" href="https://testflight.apple.com/join/7d3kTfmV">iPhone app on TestFlight</a></div>
+<p class="fine">Free beta, version 0.1.3. Needs macOS 15 or later and <a href="#need">your own Claude plan</a>.</p>
+</div>
+<div class="stage">
+<picture><source srcset="mac-dark-phone.webp" media="(max-width: 560px) and (prefers-color-scheme: dark)" width="860" height="1720">
+<source srcset="mac-light-phone.webp" media="(max-width: 560px)" width="860" height="1720">
+<source srcset="mac-dark.webp" media="(prefers-color-scheme: dark)">
+<img class="mac" src="mac-light.webp" width="1240" height="1800" alt="keepup's list on a Mac: Maya Chen on iMessage asks about climbing on Saturday, the book club on Signal needs a date, and Elena Fischer's email about a budget is marked urgent."></picture>
+</div>
+</div></div></header>
+
+<main>
+<section><div class="wrap">
+<div class="intro"><h2>Your apps show who wrote last. That's how people get lost.</h2>
+<p>A message you meant to answer sinks under every newer one, in seven different apps. keepup sorts by who still needs something from you.</p></div>
+<div class="sides">
+<div class="side"><p class="which">In your inbox</p>
+<ul class="inbox">
+<li><b>Sprout Eats</b><time>1:12 PM</time><span>Your weekend deals are here</span></li>
+<li><b>FixFinder</b><time>10:12 AM</time><span>New message from Quick Fix Plumbing</span></li>
+<li><b>Parcelly</b><time>Yesterday</time><span>Your package was delivered</span></li>
+<li class="more">41 more</li>
+<li class="lost"><b>Priya Raman</b><time>3 days ago</time><span>Re: Re: lease, revised</span></li>
+</ul></div>
+<div class="side"><p class="which">In keepup</p>
+<picture><source srcset="card-dark-phone.webp" media="(max-width: 560px) and (prefers-color-scheme: dark)" width="800" height="334">
+<source srcset="card-light-phone.webp" media="(max-width: 560px)" width="800" height="334">
+<source srcset="card-dark.webp" media="(prefers-color-scheme: dark)">
+<img class="shot" src="card-light.webp" width="1180" height="320" loading="lazy" alt="keepup's card for Priya Raman, three days old: Sent the revised lease. Needs your signature on page 4 and a move-in date."></picture>
+<p class="note">One line on what the person needs. The button opens the conversation in its own app.</p></div>
+</div></div></section>
+
+<section><div class="wrap rows">
+<div class="row"><div><h3>It doesn't forget the old ones</h3>
+<p>Someone you haven't answered in two weeks moves to Going cold. Reply, or let them go on purpose.</p></div>
+<picture><source srcset="cold-dark-phone.webp" media="(max-width: 560px) and (prefers-color-scheme: dark)" width="800" height="262">
+<source srcset="cold-light-phone.webp" media="(max-width: 560px)" width="800" height="262">
+<source srcset="cold-dark.webp" media="(prefers-color-scheme: dark)">
+<img class="shot" src="cold-light.webp" width="1180" height="372" loading="lazy" alt="The Going cold section: Jordan Lee, 20 days, and Aunt Rosa, 17 days, each with a Reply and a Let go button."></picture></div>
+<div class="row"><div><h3>It clears the mail nobody wrote</h3>
+<p>Promotions, receipts and delivery notices get marked as read, and keepup says why. Email a person wrote to you is never touched. It starts in preview, so you see its choices before you switch it on. Anything it gets wrong is one click to undo.</p></div>
+<picture><source srcset="swept-dark-phone.webp" media="(max-width: 560px) and (prefers-color-scheme: dark)" width="800" height="730">
+<source srcset="swept-light-phone.webp" media="(max-width: 560px)" width="800" height="730">
+<source srcset="swept-dark.webp" media="(prefers-color-scheme: dark)">
+<img class="shot" src="swept-light.webp" width="1180" height="700" loading="lazy" alt="Marked read for you: a promotion from Sprout Eats and two FixFinder messages, each with its reason and a Not noise button."></picture></div>
+</div></section>
+
+<section class="voice"><div class="wrap"><h2>It never writes a reply for you.</h2>
+<p>There are no drafts and no suggested answers. keepup tells you who's waiting. What you say to them is yours.</p></div></section>
+
+<section><div class="wrap phones">
+<div class="phone"><picture><source srcset="phone-dark.webp" media="(prefers-color-scheme: dark)">
+<img src="phone-light.webp" width="804" height="1748" loading="lazy" alt="The same list on an iPhone."></picture></div>
+<div class="intro"><h2>The same list on your iPhone</h2>
+<p>There's nothing to pair. Your Mac does the reading and puts the list in your own iCloud, and the iPhone app picks it up there. Done on one is done on the other.</p>
+<p>A widget shows who's waiting. It stays quiet unless you ask for a daily brief or reminders.</p></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="intro"><h2>What happens to your messages</h2>
+<p>keepup has no servers, no accounts and no analytics.</p></div>
+<ol class="path">
+<li><h3>Your Mac reads them</h3><p>iMessage, WhatsApp, Signal, Messenger, X, Telegram and email. You pick which ones, and each can be turned off.</p></li>
+<li><h3>Your Claude sorts them</h3><p>The conversations being sorted go to Claude Code, under your own account. It judges who's waiting and what's noise.</p></li>
+<li><h3>You get the list</h3><p>It's kept on your Mac, and in your own iCloud for your iPhone and other Macs. None of it comes to me.</p></li>
 </ol>
-<h2>What you need</h2>
-<ul><li>A Mac with Apple silicon, on macOS 15 or later, that's usually awake</li>
-<li><a href="https://claude.com/claude-code">Claude Code</a> with your own Claude plan (keepup's Setup installs it
-and helps you sign in)</li>
-<li>For email: a Gmail or Google Workspace account</li>
-<li>For the iPhone app: iOS 18 or later, signed in to the same iCloud account as your Mac</li></ul>
-<h2>It runs on your Mac</h2>
-<p>keepup has no servers of its own and no accounts with its makers. Your messages stay on your Mac, except what
-it sends to the AI you use (Claude Code, under your own Anthropic account) to sort them, and your list in your own
-iCloud for the iPhone app. The <a href="privacy.html">privacy policy</a> says exactly what leaves your Mac and
-where it goes.</p>
-<h2>How keepup uses your Google data</h2>
-<p>With your permission, keepup reads your Gmail and Google Calendar to find emails waiting on a reply and to see
-when a meeting has already settled a thread, and it marks the emails it judges to be noise as read (never email a
-person wrote to you). It doesn't compose, send or delete email, and shares it with no one but the AI you
-use to sort it. keepup's use of information received
-from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google
-API Services User Data Policy</a>, including the Limited Use requirements. Details are in the
-<a href="privacy.html#google-user-data">privacy policy</a>.</p>
-<h2>Chat networks</h2>
-<p>keepup reads WhatsApp, Signal, Messenger, X and Telegram through open-source bridges that run on your Mac and
-sign in as you, the way a second device would. They aren't official apps, and those networks' terms don't allow
-unofficial clients, so an account that uses one can be challenged, signed out, or (rarely) restricted. Each is
-optional, and keepup shows the risk before you connect it. iMessage and texts need no bridge: keepup reads them
-from the Messages app.</p>
-<footer>keepup · published by Mark Estefanos · <a href="mailto:heykeepupapp@gmail.com">heykeepupapp@gmail.com</a> ·
-<a href="privacy.html">Privacy policy</a></footer>
-</main></body></html>
+<p class="note">The <a href="privacy.html">privacy policy</a> says exactly what leaves your Mac and where it goes.</p>
+</div></section>
+
+<section id="need"><div class="wrap two">
+<div><h2>What you need</h2>
+<ul>
+<li>A Mac on macOS 15 or later that's awake most of the day. Apple silicon or Intel.</li>
+<li><a href="https://claude.com/claude-code">Claude Code</a> with your own Claude plan. Sorting uses some of its allowance. Setup helps you install it and sign in.</li>
+<li>For email: an app password (Gmail, iCloud, Yahoo, Fastmail and others), or the accounts already in Apple Mail (keepup can't mark those as read yet).</li>
+<li>For the iPhone app: iOS 18 or later, on the same iCloud account as your Mac.</li>
+</ul></div>
+<div><h2>What to know first</h2>
+<p>This is an early beta, made by one person for himself. Expect rough edges, and <a href="mailto:heykeepupapp@gmail.com">write to me</a> about them.</p>
+<p>WhatsApp, Signal, Messenger, X and Telegram come in through open-source bridges that run on your Mac and sign in as you. They aren't official apps, and those networks' terms don't allow them. An account that uses one can be challenged, signed out or, rarely, restricted. Each is optional, and keepup shows the risk before you connect it. iMessage needs no bridge.</p></div>
+</div></section>
+
+<section class="last"><div class="wrap"><h2>Find out who's waiting.</h2>
+<div class="actions"><a class="button" href="https://github.com/MarkEstefanos/keepup-releases/releases/latest/download/keepup.dmg">Download for Mac</a><a class="button quiet" href="guide.html">Read the getting-started guide</a></div>
+<p class="fine">The people and messages in these pictures are made up.</p></div></section>
+
+<section class="small"><div class="wrap"><div class="intro"><h2 id="google">How keepup uses your Google data</h2>
+<p>If you connect a Google account with a Google app of your own, keepup reads that Gmail and Google Calendar to find emails waiting on a reply and to see when a meeting has already settled a thread. It marks the emails it judges to be noise as read, never email a person wrote to you. It doesn't delete email, and the only email it sends is feedback you write and see first. It shares your email with no one but the AI you use to sort it. keepup's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Details are in the <a href="privacy.html#google-user-data">privacy policy</a>.</p></div></div></section>
+</main>
+<footer><div class="wrap">keepup, by Mark Estefanos · <a href="mailto:heykeepupapp@gmail.com">heykeepupapp@gmail.com</a> · <a href="https://github.com/MarkEstefanos/keepup-releases/releases">All releases</a> · <a href="privacy.html">Privacy policy</a></div></footer>
+</body></html>
